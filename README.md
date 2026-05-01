@@ -22,7 +22,7 @@ Audiobook Creator is a local Flask web app that turns a text-based PDF into a do
 From the project folder:
 
 ```bash
-cd /Users/sahil.tyagi/Desktop/audioBookCreator
+
 python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt
 ```
@@ -44,7 +44,6 @@ Notes:
 ## Run
 
 ```bash
-cd /Users/sahil.tyagi/Desktop/audioBookCreator
 .venv/bin/python app.py
 ```
 
