@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Audiobook Creator</title>
+        <link rel="stylesheet" href="/static/styles.css" />
+    </head>
+    <body>
+        <main class="shell">
+            <section class="workspace">
+                <header class="topbar">
+                    <div>
+                        <p class="eyebrow">PDF to Speech Studio</p>
+                        <h1>Audiobook Creator</h1>
+                        <p class="lede">Turn readable PDFs into polished narration with ElevenLabs or a local Mac voice.</p>
+                    </div>
+                    <div class="status-pill" id="engineStatus">Ready</div>
+                </header>
+
+                <div class="stats-row" aria-label="Project capabilities">
+                    <span>PDF upload</span>
+                    <span>Voice selection</span>
+                    <span>MP3 or M4A export</span>
+                </div>
+
+                <form class="panel" id="uploadForm">
+                    <label class="dropzone" id="dropzone">
+                        <input id="pdfInput" name="pdf" type="file" accept="application/pdf,.pdf" />
+                        <span class="drop-icon" aria-hidden="true">
+                            <span></span>
+                            <strong>PDF</strong>
+                        </span>
+                        <span class="drop-copy">
+                            <span class="drop-title" id="fileName">Drop a PDF or browse</span>
+                            <span class="drop-meta">Text-based PDFs up to 80 MB</span>
+                        </span>
+                    </label>
+
+                    <div class="controls">
+                        <label>
+                            <span>Engine</span>
+                            <select id="providerSelect" name="provider">
+                                <option value="elevenlabs">ElevenLabs</option>
+                                <option value="local">Local Mac Voice</option>
+                            </select>
+                        </label>
+                        <label>
+                            <span>Voice</span>
+                            <select id="voiceSelect" name="voice">
+                                <option>Alex</option>
+                            </select>
+                        </label>
+                        <label id="modelField">
+                            <span>Model</span>
+                            <select id="modelSelect" name="model">
+                                <option value="eleven_multilingual_v2">Multilingual v2</option>
+                                <option value="eleven_flash_v2_5">Flash v2.5</option>
+                                <option value="eleven_turbo_v2_5">Turbo v2.5</option>
+                            </select>
+                        </label>
+                        <label>
+                            <span>Speed</span>
+                            <input id="rateInput" name="rate" type="range" min="120" max="300" value="175" />
+                        </label>
+                        <output id="rateOutput">175 wpm</output>
+                    </div>
+
+                    <div class="action-row">
+                        <p>ElevenLabs uses account credits. Local voice generation is free on macOS.</p>
+                        <button class="primary" id="createButton" type="submit">Create Audiobook</button>
+                    </div>
+                </form>
+
+                <section class="progress-panel" id="progressPanel" hidden>
+                    <div class="progress-copy">
+                        <span id="jobState">Queued</span>
+                        <strong id="jobMessage">Waiting to start</strong>
+                    </div>
+                    <div class="progress-track">
+                        <div class="progress-bar" id="progressBar"></div>
+                    </div>
+                    <div class="result-row">
+                        <span id="durationHint"></span>
+                        <a class="download" id="downloadLink" href="#" hidden>Download audio</a>
+                    </div>
+                </section>
+            </section>
+        </main>
+        <script src="/static/app.js"></script>
+    </body>
+</html>

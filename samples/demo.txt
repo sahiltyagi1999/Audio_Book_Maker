@@ -1,0 +1,3 @@
+This is a short demo for the audiobook creator.
+
+The app reads text from a PDF, narrates it with the selected system voice, and exports an audio file.
